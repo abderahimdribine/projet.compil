@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --bg:#0c1220; --panel:#151e30; --line:#29364d; --text:#edf2fb; --muted:#9aa9bf; --accent:#69a7ff; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,Segoe UI,Arial,sans-serif; }
+.container { max-width:1400px; margin:auto; padding:38px 28px; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; gap:20px; }
+.eyebrow { color:var(--accent); font-size:11px; letter-spacing:2px; font-weight:700; }
+h1 { font-size:34px; margin:8px 0; }
+.subtitle { color:var(--muted); margin:0; }
+.version { border:1px solid var(--line); color:var(--muted); padding:9px 13px; border-radius:20px; font-size:12px; }
+.workspace { display:grid; grid-template-columns:1.05fr 1fr; gap:20px; align-items:start; }
+.editor-panel,.result-panel { background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:18px; min-width:0; }
+.panel-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+h2 { font-size:15px; margin:0; }
+.panel-heading span { color:var(--muted); font-size:12px; }
+textarea { width:100%; min-height:490px; resize:vertical; background:#0b1020; border:1px solid var(--line); border-radius:8px; padding:17px; color:#dce8ff; font:13px/1.7 Consolas,monospace; outline:none; }
+textarea:focus { border-color:var(--accent); }
+button { width:100%; border:0; border-radius:8px; background:var(--accent); color:#071426; padding:13px; font-weight:800; margin-top:14px; cursor:pointer; }
+button:hover { filter:brightness(1.08); }
+.results { display:grid; gap:20px; }
+.table-wrap { max-height:300px; overflow:auto; }
+table { width:100%; border-collapse:collapse; font-size:12px; text-align:left; }
+th,td { border-bottom:1px solid var(--line); padding:9px 7px; }
+th { color:var(--muted); font-weight:600; position:sticky; top:0; background:var(--panel); }
+td { font-family:Consolas,monospace; }
+.empty { color:var(--muted); font:13px/1.6 Inter,Arial,sans-serif; padding:14px 4px; }
+#errors { font-size:13px; line-height:1.6; }
+.message { padding:9px 11px; border-radius:7px; margin:8px 0; background:#202c40; }
+.message.error { border-left:3px solid #ff7272; }
+.message.success { border-left:3px solid #48d597; }
+footer { color:var(--muted); font-size:12px; text-align:center; margin-top:24px; }
+@media(max-width:850px) { .workspace { grid-template-columns:1fr; } header { align-items:flex-start; flex-direction:column; } textarea { min-height:350px; } }

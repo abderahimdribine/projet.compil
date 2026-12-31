@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amini Compiler</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <p class="eyebrow">MINI INTERACTIVE PROGRAMMING LANGUAGE</p>
+        <h1>Amini Compiler</h1>
+        <p class="subtitle">Write, analyze, and debug your Amini programs.</p>
+      </div>
+      <span class="version">L3 · Compilation</span>
+    </header>
+
+    <section class="workspace">
+      <div class="editor-panel">
+        <div class="panel-heading"><h2>Source code</h2><span>am</span></div>
+        <textarea id="source" spellcheck="false">program Amini {
+    int age = 22;
+    float price = 15.5;
+    string name = "Rahim";
+    bool active = true;
+
+    print("Hello World");
+
+    if (age >= 18) {
+        print("Adult");
+    } else {
+        print("Minor");
+    }
+
+    while (age < 25) {
+        age = age + 1;
+    }
+}</textarea>
+        <button id="analyze">Analyze program</button>
+      </div>
+
+      <div class="results">
+        <section class="result-panel">
+          <div class="panel-heading"><h2>Tokens</h2><span id="token-count">0 tokens</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Value</th><th>Type</th><th>Line</th><th>Column</th></tr></thead>
+            <tbody id="tokens"><tr><td colspan="4" class="empty">Click Analyze to see tokens.</td></tr></tbody></table>
+          </div>
+        </section>
+        <section class="result-panel errors-panel">
+          <div class="panel-heading"><h2>Analysis results</h2><span id="status">Not analyzed</span></div>
+          <div id="errors"><p class="empty">Lexical, syntax, and semantic messages will appear here.</p></div>
+        </section>
+      </div>
+    </section>
+    <footer>Amini Language · Compiler project</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
